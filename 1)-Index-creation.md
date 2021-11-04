@@ -25,7 +25,7 @@ As the last identification/quantification step requires the size of the genomes,
 
 </details>
 
-The `ORI.py length` step also allows to calculate an effective size for the bloom filters. Use the `-seed_size` and `-false_positive_rate` options . The bloom filter size is given in the **bf_min_size.txt** file. If you ever have large genomes it makes more sense to use [ntCards](https://github.com/bcgsc/ntCard). In fact the `ORI.py length` script gives the effective size of the bloom filters for all the kmers of the largest genome. However, the calculation should be carried out with the number of distinct kmers (longer to calculate).
+The `ORI.py length` step also allows to calculate an effective size for the bloom filters. Use the `-seed_size` and `-false_positive_rate` options . The Bloom filter size is given in the **bf_min_size.txt** file. If you ever have large genomes it makes more sense to use [ntCards](https://github.com/bcgsc/ntCard). In fact the `ORI.py length` script gives the effective size of the Bloom filters for the total number of occurrences of k-mers in the largest genome. However, the calculation should be carried out with the number of distinct k-mers (longer to calculate).
 
 ----
 
@@ -99,11 +99,12 @@ More generally, if your group of strains is too big and gives you too many clust
 	
 The default 0.0002 value is the value used to merge *Streptococcus thermophilus* strains using filters of size 0.5 G. This value must be modified in the case of using another species and/or another filter size.
 
+Once you have defined your own *t* value, you can merge the sibling strains in clusters. For this ORI creates a graph where a node corresponds to a strain and an edge correspond to a sibling strain relation between two strains (Hamming distance lower than the threshold *t*). There are then two ways to merge the strains:
+1. merge the **connected components** of this graph (`--merge`).
+2. look for the **maximal cliques** of the graph and merge the **overlapping cliques** if their **clustering coefficient** (which is a value between 0.5 and 1 representing the completeness of the graph) is higher than a threshold (`--merge=0.7`). In case where the clustering coefficient is lower than the threshold the cliques are separated using the minimum cut.
 
-Once you have defined your own *t* value, you can merge the sibling strains in clusters:
-	
-	howdesbt distance --list=leafname --threshold=0.0002 --matrix=hamming_matrix.bin --merge
-	
+	howdesbt distance --list=leafname --threshold=0.0002 --matrix=hamming_matrix.bin --merge (--merge=0.7)
+
 <details><summary>Parameters</summary>
 
 | Parameters | Description |
@@ -111,11 +112,11 @@ Once you have defined your own *t* value, you can merge the sibling strains in c
 | --list | list of the bloom filters names (one per line). |
 | --matrix | path to the hamming distance matrix. It's the output of the first *howdesbt distance* |
 | --threshold | hamming distance threshold between bloom filter for merging them. Floating number between 0 and 1. |
-| --merge | merge maximal cliques ? |
+| --merge or --merge=0.7 | merge maximal cliques. |
 
 </details>
 
-Once the merged Bloom filters have been created, we can delete the filters of the sibling strains. The following `ORI.py clean_merge` script removes these filters and creates a **list_number_file.txt** file containing the list of strains and their corresponding numbers allowing to find which strain is present in each cluster (clusters are named using strain numbers, not full names).
+Once the merged Bloom filters have been created, we can delete the filters of the sibling strains. The following `ORI.py clean_merge` script removes these filters and creates a `list_number_file.txt` file containing the list of strains and their corresponding numbers allowing to find which strain is present in each cluster (clusters are named using strain numbers, not full names).
 
 	ORI.py clean_merge -n leafname -r path/to/repository/with/bf/files -o list_number_file.txt
 	
