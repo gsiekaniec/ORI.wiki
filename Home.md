@@ -1,6 +1,5 @@
-<p align="center">
-  <img src="https://github.com/gsiekaniec/ORI/blob/dev/img/ORI.png" alt="ORI" width="4000"/>
-</p>
+# <img src="img/ORI.png" alt="ORI" width="3000"/>
+
 
 ----
 
