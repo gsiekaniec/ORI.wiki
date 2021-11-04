@@ -6,7 +6,7 @@
 **ORI** (Oxford nanopore Reads Identification) is a software using long nanopore reads to identify bacterial strains present in a sample. 
 
 There are three sub-parts in ORI:
-1. [The creation of the index](https://github.com/gsiekaniec/test_wiki/wiki/1\)-Index-creation) containing the reference genomes of the interest species.
+1. [The creation of the index](https://github.com/gsiekaniec/ORI/wiki/1\)-Index-creation) containing the reference genomes of the interest species.
 2. [The query of the index](https://github.com/gsiekaniec/test_wiki/wiki/2\)-Query) with long reads.
 3. [The identification of the strain(s)](https://github.com/gsiekaniec/test_wiki/wiki/3\)-Identification) present in the sample from the results of the query.
 
