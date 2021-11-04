@@ -101,7 +101,7 @@ The default 0.0002 value is the value used to merge *Streptococcus thermophilus*
 
 Once you have defined your own *t* value, you can merge the sibling strains in clusters. For this ORI creates a graph where a node corresponds to a strain and an edge correspond to a sibling strain relation between two strains (Hamming distance lower than the threshold *t*). There are then two ways to merge the strains:
 1. merge the **connected components** of this graph (`--merge`).
-2. look for the **maximal cliques** of the graph and merge the **overlapping cliques** if their **clustering coefficient** (which is a value between 0.5 and 1 representing the completeness of the graph) is higher than a threshold (`--merge=0.7`). In case where the clustering coefficient is lower than the threshold the cliques are separated using the minimum cut.
+2. look for the **maximal cliques** of the graph and merge the **overlapping cliques** if their **clustering coefficient** (which is a value between 0.5 and 1 representing the completeness of the graph) is higher than a threshold (`--merge=0.7`). In case where the clustering coefficient is lower than the threshold the cliques are separated using the **minimum cut**.
 
 	howdesbt distance --list=leafname --threshold=0.0002 --matrix=hamming_matrix.bin --merge (--merge=0.7)
 
