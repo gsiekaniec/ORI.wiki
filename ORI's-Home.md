@@ -57,7 +57,7 @@ The easiest way to install ORI is through [conda](https://github.com/gsiekaniec/
 <p align="center">
 <img style="float: right;" src="https://github.com/gsiekaniec/ORI/blob/dev/img/Logo.png" alt="ORI" width="100"/><br>
 <b>How to cite ORI:</b><br>
-<sub>Comming soon
+<a style="float: center;" href="https://doi.org/10.1099/mgen.0.000654">Siekaniec, G. et al. (2021). “Identification of isolated or mixed strains from long reads: a challenge met on Streptococcus thermophilus using a MinION sequencer”. In: Microbial Genomics, 7.11. Publisher: Microbiology Society, p. 000654.</a>
 </p>
 
 ----
