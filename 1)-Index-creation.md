@@ -103,6 +103,8 @@ Once you have defined your own *t* value, you can merge the sibling strains in c
 1. merge the **connected components** of this graph (`--merge`).
 2. look for the **maximal cliques** of the graph and merge the **overlapping cliques** if their **clustering coefficient** (which is a value between 0.5 and 1 representing the completeness of the graph) is higher than a threshold (`--merge=0.7`). In case where the clustering coefficient is lower than the threshold the cliques are separated using the **minimum cut**.
 
+The command line is as follows:
+
 	howdesbt distance --list=leafname --threshold=0.0002 --matrix=hamming_matrix.bin --merge (--merge=0.7)
 
 <details><summary>Parameters</summary>
